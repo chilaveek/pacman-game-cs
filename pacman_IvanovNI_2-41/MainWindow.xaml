@@ -1,0 +1,209 @@
+﻿<Window x:Class="pacman_IvanovNI_2_41.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Pacman: привет! чем займёмся сегодня?" 
+        Height="675" 
+        Width="800" 
+        WindowState="Normal" 
+        WindowStartupLocation="CenterScreen" 
+        WindowStyle="ThreeDBorderWindow" 
+        Background="White"
+        ResizeMode="CanResize"
+        MinHeight="600"
+        MinWidth="800"
+        BorderBrush="Red"
+        Name="window"
+        >
+    
+    <Grid Name="myGrid" Focusable="True" Background="Black">
+        <Grid Name="titleGrid"   
+              VerticalAlignment="Center" 
+              HorizontalAlignment="Center" 
+              Visibility="Visible">
+            <Image Height="122" 
+                   Canvas.Left="225" 
+                   Canvas.Top="56" 
+                   Width="350" 
+                   Source="/_finaltitle.png" 
+                   Stretch="UniformToFill" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Top" 
+                   Margin="0,-230,0,0"/>
+
+            <Image x:Name="SlideImage" 
+                   Height="111" 
+                   Canvas.Left="231" 
+                   Canvas.Top="58" 
+                   Width="344" 
+                   Source="/anim1.png" 
+                   Stretch="UniformToFill" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top" 
+                   Margin="6,-228,0,0"/>
+        </Grid>
+
+        <Grid Name="mainMenuGrid">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Button x:Name="playBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="ИГРАТЬ" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="playBtn_Click"/>
+                <Button x:Name="infoBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="РЕКОРДЫ" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="infoBtn_Click"/>
+                <Button x:Name="exitBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="ВЫХОД" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="exitBtn_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel x:Name="infoStatsPanel"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Margin="20"
+            Width="300"  Visibility="Collapsed">
+            <TextBlock Text="Статистика игрока"
+               FontSize="20"
+               FontWeight="Bold"
+               TextAlignment="Center"
+               Margin="0 0 0 10" Foreground="White"/>
+            <TextBlock x:Name="infoStandardScore" FontSize="16" Foreground="White"/>
+            <TextBlock x:Name="infoStandardTime" FontSize="16" Foreground="White"/>
+            <TextBlock x:Name="infoSurvivalScore" FontSize="16" Foreground="White"/>
+            <TextBlock x:Name="infoSurvivalTime" FontSize="16" Foreground="White"/>
+            <TextBlock x:Name="infoPlayTime" FontSize="16" Foreground="White"/>
+            <Button x:Name="backBtn_3" Style="{StaticResource ButtonStyle}" Margin="5" Content="НАЗАД" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="backBtn_Click"/>
+        </StackPanel>
+
+        <!-- Подвал -->
+        <TextBlock Text="Создатель: Иванов Н.И. | Группа: 2-41 | Управление Пакменом: стрелки / клавиши WASD "
+           FontSize="12"
+           Foreground="Gray"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Bottom"
+           Margin="0,20,0,10"/>
+        <Grid Name="gameModeGrid"  VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+            <StackPanel>
+                <Button x:Name="standartPlayBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="СТАНДАРТ" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="standartPlayBtn_Click"/>
+                <Button x:Name="survivePlayBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="ВЫЖИВАНИЕ" Width="179" Height="46" FontSize="20" HorizontalAlignment="Center" Click="survivalBtn_Click"/>
+                <Button x:Name="infoGameModeBtn" Style="{StaticResource ButtonStyle}" Margin="5" Content="О РЕЖИМАХ" Width="179" Height="46" FontSize="20" HorizontalAlignment="Center" Click="infoGameModeBtn_Click"/>
+                <Button x:Name="backBtn_2" Style="{StaticResource ButtonStyle}" Margin="5" Content="НАЗАД" Width="179" Height="45" FontSize="20" HorizontalAlignment="Center" Click="backBtn_Click"/>
+            </StackPanel>
+        </Grid>
+        <Grid Name="infoGameModeGrid"  VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+            <StackPanel  HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="StRText"
+                   Text="Стандартный режим - за тобой гонятся привидения (все, кто не жёлтый), пока ты"
+                   FontSize="16"
+                   Foreground="White"
+                   Margin="0,0,0,5"
+                   FontWeight="Bold"
+                   TextAlignment="Center"/>
+                <TextBlock x:Name="StRText2"
+                   Text="не соберёшь точки на всей карте и не выиграешь. Старайся быстрее!"
+                   FontSize="16"
+                   Foreground="White"
+                   Margin="0,0,0,20"
+                   FontWeight="Bold"
+                   TextAlignment="Center"/>
+                <TextBlock x:Name="SrRText"
+                   Text="Выживание - просто старайся не попасться в этом аду как можно дольше."
+                   FontSize="16"
+                   Foreground="White"
+                   TextAlignment="Center"
+                                      FontWeight="Bold"
+                   Margin="0,0,0,5"/>
+                <TextBlock x:Name="SrRText2"
+                   Text="Усиления и точки восстанавливаются, привидения не устают. Удачи!"
+                   FontSize="16"
+                   Foreground="White"
+                   TextAlignment="Center"
+                                      FontWeight="Bold"
+                   Margin="0,0,0,40"/>
+
+                <Button Content="В МЕНЮ" Style="{StaticResource ButtonStyle}" Click="BackToMenuNew_Click" Width="179" Height="45" />
+
+            </StackPanel>
+        </Grid>
+        <Grid Name="gameGrid" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+            <Canvas x:Name="gameCanvas" Width="560" Height="620" Background="Black"/>
+            <TextBlock x:Name="scoreTextBlock"
+           Text="Счёт: 0"
+           FontSize="18"
+           FontWeight="Bold"
+           Foreground="White"
+           Margin="0,-40,0,0"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           Panel.ZIndex="1"/>
+
+            <!-- Надпись баффа -->
+            <TextBlock x:Name="buffTextBlock"
+           Text=""
+           FontSize="16"
+           FontWeight="Bold"
+           Foreground="Yellow"
+           Background="#88000000"
+           Padding="5,2"
+           Margin="00,00,0,0"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Top"
+           Visibility="Collapsed"
+           Panel.ZIndex="1"/>
+        </Grid>
+        <Grid x:Name="gameOverGrid" Visibility="Collapsed" Width="600" Height="600" Background="#CC000000">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock x:Name="gameOverMessageText"
+                   Text="Пакмен пойман!"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,10"
+                   TextAlignment="Center"/>
+                <TextBlock x:Name="finalScoreText"
+                   Text=""
+                   FontSize="20"
+                   Foreground="White"
+                   TextAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+                <Button Content="В МЕНЮ" Style="{StaticResource ButtonStyle}" Click="BackToMenuNew_Click" Width="179" Height="45" />
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="pauseMenuGrid" Visibility="Collapsed" Background="#CC000000" Panel.ZIndex="10">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Background="Transparent" Width="1000" >
+                <!-- Контейнер для наложения изображений -->
+                <Grid Width="500" Height="200">
+                    <!-- Фоновое изображение -->
+                    <Image Source="/_finaltitle.png"
+                   Stretch="Uniform"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                    <!-- Анимированное изображение -->
+                    <Image x:Name="pauseSlideImage"
+                   Stretch="Uniform"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid>
+
+                <!-- Меню -->
+                <StackPanel Width="200" Margin="0,20,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="ПАУЗА"
+                       FontSize="48"
+                       FontWeight="Bold"
+                       Margin="0 0 0 10"
+                       TextAlignment="Center"
+                       Foreground="White"/>
+                    <Button Content="ПРОДОЛЖИТЬ"
+                    Click="ResumeButton_Click"
+                    Style="{StaticResource ButtonStyle}"
+                    FontSize="20"
+                    Width="179" Height="45"
+                    Margin="0 5 0 5"/>
+                    <Button Content="ВЫХОД В МЕНЮ"
+                    Click="ExitToMenuButton_Click"
+                    FontSize="20"
+                    Width="179" Height="45"     
+                    Style="{StaticResource ButtonStyle}"
+                    Margin="0 5 0 0"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>

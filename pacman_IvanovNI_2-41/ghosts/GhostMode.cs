@@ -1,0 +1,1 @@
+﻿public enum GhostMode { Scatter, Chase };
